@@ -11,6 +11,9 @@ You're helping **Jamie**, who isn't a programmer, maintain their small business 
   reformat, prettify, or rewrite whole files, because the diff becomes unreadable and things break.
 - Styling lives in `assets/site.css`. To change a look, prefer appending a small rule at the
   end of that file over editing the generated rules.
+- In each page's `<head>`, the `assets/site.css` link must stay **before** the big inline
+  `<style id="typestyle-target">` block. The inline rules set the side padding of every section;
+  if `site.css` loads after them, text is cut off at the left edge on phones.
 - Images live in `assets/img/`. Each picture exists in several widths (`_200x200`, `_600x600`,
   `_1040x1040`, `_2048x2048` `.webp`) and is referenced by `srcset`. When you replace a picture,
   update every size in the `srcset` (or just use one file and simplify that `<img>`). Keep images
